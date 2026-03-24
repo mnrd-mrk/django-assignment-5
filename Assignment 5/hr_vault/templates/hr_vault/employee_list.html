@@ -1,0 +1,42 @@
+{% extends 'hr_vault/base.html' %}
+
+{% block title %}Employee List - HR Vault{% endblock %}
+
+{% block content %}
+<h2>Employee Records</h2>
+<p style="color: #666; margin-top: 10px;">View all sensitive employee financial data securely.</p>
+
+{% if employees %}
+    <table>
+        <thead>
+            <tr>
+                <th>Employee Name</th>
+                <th>Department</th>
+                <th>Bank Account Number</th>
+                <th>Annual Salary</th>
+                <th>Added By</th>
+                <th>Created Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for employee in employees %}
+            <tr>
+                <td><strong>{{ employee.employee_name }}</strong></td>
+                <td>{{ employee.department }}</td>
+                <td><div class="sensitive-data">{{ employee.bank_account_number }}</div></td>
+                <td><div class="sensitive-data">${{ employee.annual_salary }}</div></td>
+                <td>{{ employee.added_by.get_full_name|default:employee.added_by.username }}</td>
+                <td>{{ employee.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="no-data">
+        <div class="no-data-icon">📭</div>
+        <h3>No Employees Found</h3>
+        <p>Start by adding a new employee record.</p>
+        <a href="{% url 'hr_vault:add_employee' %}" class="btn btn-primary" style="margin-top: 15px;">Add Employee</a>
+    </div>
+{% endif %}
+{% endblock %}
